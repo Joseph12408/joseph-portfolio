@@ -1,0 +1,172 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 1120,
+      "is_interactive": true,
+      "title": "Who I Am",
+      "w": 1440,
+      "x": 1520,
+      "y": 1060
+    },
+    "Hero.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Nav + Hero",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 3240,
+      "title": "System & spec sheet",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Sitemap.dc.html": {
+      "h": 3000,
+      "title": "Sitemap v2",
+      "w": 1200,
+      "x": 3040,
+      "y": 0
+    },
+    "ToolsA.dc.html": {
+      "expand": "fill",
+      "h": 820,
+      "is_interactive": true,
+      "title": "Tools \u00b7 A \u00b7 Big type",
+      "w": 1440,
+      "x": 4240,
+      "y": 3742
+    },
+    "ToolsB.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Tools \u00b7 B \u00b7 Grouped grid",
+      "w": 1440,
+      "x": 4450,
+      "y": 2603
+    },
+    "ToolsC.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "title": "Tools \u00b7 C \u00b7 Floating logos",
+      "w": 1440,
+      "x": 1520,
+      "y": 2251
+    },
+    "TypeOptions.dc.html": {
+      "h": 1240,
+      "title": "Type options",
+      "w": 1440,
+      "x": 4320,
+      "y": 1124
+    },
+    "Projects.dc.html": {
+      "x": 1520,
+      "y": 3471,
+      "w": 1440,
+      "h": 1940,
+      "title": "Projects",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Services.dc.html": {
+      "x": 1520,
+      "y": 5531,
+      "w": 1440,
+      "h": 1060,
+      "title": "Services",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Contact.dc.html": {
+      "x": 1520,
+      "y": 6711,
+      "w": 1440,
+      "h": 1500,
+      "title": "Contact + Footer",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HeroGreen.dc.html": {
+      "x": 1520,
+      "y": -1140,
+      "w": 1440,
+      "h": 900,
+      "title": "Hero \u00b7 Green",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HeroRed.dc.html": {
+      "x": 3040,
+      "y": -1140,
+      "w": 1440,
+      "h": 900,
+      "title": "Hero \u00b7 Red",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "FullPage.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Full page \u00b7 scroll",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Transitions.dc.html": {
+      "x": 6080,
+      "y": 1020,
+      "w": 1440,
+      "h": 4050,
+      "title": "Transitions \u00b7 storyboard",
+      "is_interactive": true
+    },
+    "HeroB.dc.html": {
+      "x": 4560,
+      "y": -1140,
+      "w": 1440,
+      "h": 900,
+      "title": "Nav + Hero \u00b7 B \u00b7 new photo",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-06T22:06:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {},
+  "order": [
+    "Main.dc.html",
+    "Hero.dc.html",
+    "HeroB.dc.html",
+    "TypeOptions.dc.html",
+    "Sitemap.dc.html",
+    "About.dc.html",
+    "ToolsA.dc.html",
+    "ToolsB.dc.html",
+    "ToolsC.dc.html",
+    "Projects.dc.html",
+    "Services.dc.html",
+    "Contact.dc.html",
+    "HeroGreen.dc.html",
+    "HeroRed.dc.html",
+    "FullPage.dc.html",
+    "Transitions.dc.html"
+  ],
+  "pages": [],
+  "title": "Portfolio \u2014 Design System & Hero"
+}

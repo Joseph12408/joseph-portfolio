@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio sitemap v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAFAFA}
+a{color:#0A0A0A}a:hover{color:#6A6A6A}
+p,h1,h2,h3,ul{margin:0}
+ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div style="width: 1200px; box-sizing: border-box; padding: 72px; background: #FAFAFA; color: #0A0A0A; font-family: Archivo, system-ui, sans-serif; display: flex; flex-direction: column; gap: 48px">
+
+<header style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid #DADADA">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6A6A6A">Portfolio · Njuma Joseph · Sitemap v2</p>
+<h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 500; line-height: 0.95; letter-spacing: -0.03em">Sitemap</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Format</p><p style="font-size: 16px; line-height: 1.5">One long page with anchor-link navigation, plus a 404.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Main goal</p><p style="font-size: 16px; line-height: 1.5">Get people to reach out, by email or a contact form.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Visitors, by priority</p><p style="font-size: 16px; line-height: 1.5">Small businesses, then startup founders and recruiters.</p></div>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6A6A6A">Flow</p>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ flow }}" as="f" hint-placeholder-count="7">
+<div style="box-sizing: border-box; padding: 14px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">{{ f.n }}</p>
+<p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.15">{{ f.name }}</p>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase">{{ f.status }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1.5px solid #0A0A0A">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase">Where the build differs from this sitemap: decide or fix</p>
+<ul style="font-size: 15px; line-height: 1.55">
+<li><strong>Hero text:</strong> built as option B, a creative name split in two: JOSEPH | STUDIO™. The sitemap says that with B your real name should appear in the nav. Right now the nav shows only the “JS” mark (the real name is in a hidden heading for search engines).</li>
+<li><strong>Nav links:</strong> built as About · Work · Services · FAQ. The sitemap says About · Work · Services · Contact, and FAQ is left out on purpose.</li>
+<li><strong>Sticky nav:</strong> the spec sheet says the nav sticks on scroll. The sitemap says it isn’t sticky and sits inside the hero with no bar. The built nav has no bar, but the spec needs updating.</li>
+<li><strong>Mobile nav:</strong> built as a scrolling row of links under the logo. The sitemap asks for a simple menu toggle in the same spot, with no bar.</li>
+<li><strong>Hero photo:</strong> still the reference stand-in; your own shot replaces it.</li>
+</ul>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #F0F0F0">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">0 · Nav</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em">Built</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>Not sticky. Sits inside the hero: no bar, background or divider.</li>
+<li>Left: name or logo mark.</li>
+<li>Links: About · Work · Services · Contact, each scrolling to its section.</li>
+<li>Right: “Let’s talk” button, jumping to Contact.</li>
+<li>Mobile: a simple menu toggle in the same spot, also without a bar.</li>
+</ul>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #F0F0F0">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">1 · Hero</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em">Built</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>The visuals carry it. No paragraph and no long one-liner.</li>
+<li>Centre: your photo, cut out or framed, as the focal point.</li>
+<li>Left and right: large display text split across the two sides. Options: A, name split (NJUMA | JOSEPH); B, a creative name split; C, name | what you do.</li>
+<li>Chosen: B, JOSEPH | STUDIO™, with the logo reveal intro and the 3D tilt.</li>
+</ul>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1.5px solid #0A0A0A">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">2 · Who I Am</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em">Next</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>Follows straight from the hero, giving visitors context early.</li>
+<li>A short statement of who you are and what you do. Direction: software engineer and founder; designs and builds websites and products with taste, and delivers fast.</li>
+<li>2–3 supporting points: 4 years designing and building for the web · Founder of Shortlist, so thinks like a business owner, not only a developer · Engineering background (Faculty of Engineering &amp; Technology, University of Buea).</li>
+<li>Available for clients and teams worldwide, with no emphasis on location.</li>
+<li>Not in v1: hobbies and personal interests.</li>
+</ul>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #FAFAFA; border: 1px solid #DADADA">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">3 · Tools</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">To do</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>The stack as a clean, visual set: logos or bold type, not a skill-bar chart.</li>
+<li>Next.js · React · React Native · TypeScript · JavaScript · Tailwind CSS · GSAP · Lenis · Python</li>
+<li>Optional loose groups: Web · Mobile · Motion · Backend/Scripting.</li>
+</ul>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #FAFAFA; border: 1px solid #DADADA">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">4 · Projects</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">To do</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>A section of its own, separate from Tools.</li>
+<li>Featured: Shortlist (shortlist.ink). AI resume builder that gets people past ATS bots. Role: Founder · Design · Development. Built-with tags pulled from Tools, linking the two sections. Link: Visit site ↗</li>
+<li>More slots as you build them: past client sites (with permission) or concept projects.</li>
+<li>Later: a Shortlist case-study page.</li>
+</ul>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #FAFAFA; border: 1px solid #DADADA">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">5 · Services</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">To do</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>Three cards, no prices:</li>
+<li>Business websites: for small businesses that need to look credible and win customers.</li>
+<li>Landing pages &amp; product sites: for startups and founders launching something.</li>
+<li>Frontend &amp; mobile builds: React / React Native work for teams and fellow founders.</li>
+</ul>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #FAFAFA; border: 1px solid #DADADA">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">6 · Contact + Footer</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">To do</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>Opens with a big closing statement, e.g. “Got an idea? Let’s build it.”</li>
+<li>Contact method, to explore before choosing: A, a huge clickable email; B, a contact form (name, email, message, maybe “what do you need?”: Website / Landing page / App / Other), which needs a form service; C, both, with the email leading and a small form beside it or behind a “prefer a form?” toggle.</li>
+<li>Footer: GitHub, Instagram (LinkedIn once set up) · © 2026 Njuma Joseph · back-to-top link.</li>
+<li>Not in v1: CV download, local time.</li>
+</ul>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #FAFAFA; border: 1px solid #DADADA">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500">404</h2><p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">To do</p></div>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>The one page besides the main scroll.</li>
+<li>Details to plan when we get there.</li>
+</ul>
+</article>
+
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; padding-top: 40px; border-top: 1px solid #DADADA">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 500">Left out on purpose</h3>
+<ul style="font-size: 15px; line-height: 1.55">
+<li>Sticky nav</li>
+<li>Process / how working with me goes (kept private)</li>
+<li>Testimonials / kind words</li>
+<li>FAQ (visitors with questions should reach out)</li>
+<li>Hobbies &amp; personal interests (maybe a later version)</li>
+<li>CV download (later)</li>
+<li>Local time / location emphasis</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 500">Content to gather</h3>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.45">
+<sc-for list="{{ todo }}" as="t" hint-placeholder-count="6">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; box-sizing: border-box; border: 1.5px solid #0A0A0A; background: {{ t.box }}"></span>
+<p style="color: {{ t.fg }}">{{ t.text }}</p>
+</div>
+</sc-for>
+</div>
+<h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 500; padding-top: 16px">Still to check</h3>
+<p style="font-size: 15px; line-height: 1.55">Reference sites: wairk.fr doesn’t resolve, and adamjakubowski.com is a fashion atelier (the .pl one is a photographer): send the correct links. clicktokeep, elimarigodesign and barbianaliu load with JavaScript, so we’ll go through them in the browser at the design stage.</p>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = { built: { bg: '#0A0A0A', fg: '#FAFAFA', border: '#0A0A0A', status: 'Built' },
+                 next: { bg: '#FAFAFA', fg: '#0A0A0A', border: '#0A0A0A', status: 'Next' },
+                 todo: { bg: '#F0F0F0', fg: '#0A0A0A', border: '#DADADA', status: 'To do' } };
+    const flow = [['0', 'Nav', 'built'], ['1', 'Hero', 'built'], ['2', 'Who I Am', 'next'], ['3', 'Tools', 'todo'],
+                  ['4', 'Projects', 'todo'], ['5', 'Services', 'todo'], ['6', 'Contact + Footer', 'todo']]
+      .map(([n, name, s]) => ({ n, name, ...st[s] }));
+    const todo = [['Photo of you for the hero (in progress: reference stand-in in place)', false],
+                  ['Decide hero text option A, B or C: done, B (JOSEPH | STUDIO™)', true],
+                  ['Shortlist screenshots / screen recordings', false],
+                  ['Email address to use on the site', false],
+                  ['Domain name', false],
+                  ['LinkedIn (optional, useful for recruiters)', false]]
+      .map(([text, done]) => ({ text, box: done ? '#0A0A0A' : 'transparent', fg: done ? '#6A6A6A' : '#0A0A0A' }));
+    return { flow, todo };
+  }
+}
+</script>
+</body>
+</html>

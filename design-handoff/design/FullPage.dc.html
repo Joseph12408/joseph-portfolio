@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Full page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+html body{margin:0;background:#FAFAFA}
+.fp-shh{will-change:transform}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</helmet>
+<main ref="{{ setRoot }}" style="position: relative; background: #0A0A0A">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; z-index: 0; background: #FAFAFA">
+<div ref="{{ setHero }}" style="transform-origin: 50% 0%; will-change: transform">
+<dc-import name="Hero" hint-size="100%,100vh"></dc-import>
+</div>
+<div ref="{{ setShade }}" aria-hidden="true" style="position: absolute; inset: 0; background: #0A0A0A; opacity: 0; pointer-events: none"></div>
+</div>
+<div ref="{{ setSheet }}" style="position: relative; z-index: 1; overflow: clip; background: #FAFAFA; border-radius: 28px 28px 0 0; box-shadow: 0 -24px 60px rgba(10, 10, 10, 0.18)">
+<dc-import name="About" hint-size="100%,1120px"></dc-import>
+<dc-import name="ToolsC" hint-size="100%,1100px"></dc-import>
+<dc-import name="Projects" hint-size="100%,1940px"></dc-import>
+<div ref="{{ setSvc }}" style="position: relative">
+<dc-import name="Services" hint-size="100%,1080px"></dc-import>
+<div ref="{{ setWipe }}" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 0; z-index: 5; pointer-events: none; background: #0A0A0A; border-top-left-radius: 50% 0px; border-top-right-radius: 50% 0px"></div>
+</div>
+<dc-import name="Contact" hint-size="100%,1500px"></dc-import>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"transitions":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      setRoot: (el) => { this.root = el; },
+      setHero: (el) => { this.hero = el; },
+      setShade: (el) => { this.shade = el; },
+      setSheet: (el) => { this.sheet = el; },
+      setSvc: (el) => { this.svc = el; },
+      setWipe: (el) => { this.wipe = el; }
+    };
+  }
+  on() {
+    if ((this.props.transitions ?? true) === false) return false;
+    return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  clear() {
+    if (this.hero) this.hero.style.transform = '';
+    if (this.shade) this.shade.style.opacity = '0';
+    if (this.sheet) this.sheet.style.borderRadius = '0';
+    if (this.wipe) this.wipe.style.height = '0px';
+    (this.heads || []).forEach((h) => { h.style.transform = ''; });
+  }
+  frame() {
+    this.raf = 0;
+    if (this.dead) return;
+    if (!this.on()) { this.clear(); return; }
+    const vh = window.innerHeight || 900;
+    const cl = (v) => Math.max(0, Math.min(1, v));
+
+    // 1 · Hero stacking reveal: the page slides up over the hero, which dims and settles back
+    const sr = this.sheet ? this.sheet.getBoundingClientRect() : null;
+    const p = sr ? cl(1 - sr.top / vh) : 0;
+    const e = p * p * (3 - 2 * p);
+    if (this.hero) {
+      this.hero.style.transform = p > 0 ? 'translateY(' + (-vh * 0.12 * e).toFixed(1) + 'px) scale(' + (1 - 0.06 * e).toFixed(4) + ')' : '';
+      this.hero.parentNode.style.visibility = p >= 1 && sr.top < -40 ? 'hidden' : '';
+    }
+    if (this.shade) this.shade.style.opacity = (0.55 * e).toFixed(3);
+    if (this.sheet) this.sheet.style.borderRadius = (28 * (1 - e)).toFixed(1) + 'px ' + (28 * (1 - e)).toFixed(1) + 'px 0 0';
+
+    // 3 · Services → Contact: black rises from the bottom of Services with a dome that flattens
+    if (this.svc && this.wipe) {
+      const r = this.svc.getBoundingClientRect();
+      const q = cl((vh - r.bottom) / vh);
+      const k = q * q * (3 - 2 * q);
+      const h = Math.min(r.height, k * vh * 0.6);
+      const dome = Math.min(h, vh * 0.22 * (1 - q));
+      this.wipe.style.height = h.toFixed(1) + 'px';
+      this.wipe.style.borderTopLeftRadius = '50% ' + dome.toFixed(1) + 'px';
+      this.wipe.style.borderTopRightRadius = '50% ' + dome.toFixed(1) + 'px';
+    }
+
+    // 4 · Giant headings drift slower than the page
+    if (!this.heads || !this.heads.length) this.collect();
+    for (const hd of this.heads) {
+      const r = hd.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) continue;
+      const t = (r.top + r.height / 2 - vh / 2) * -0.14;
+      hd.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
+    }
+  }
+  collect() {
+    this.heads = this.root ? Array.from(this.root.querySelectorAll('.shh')) : [];
+    this.heads.forEach((h) => h.classList.add('fp-shh'));
+  }
+  tick() { if (!this.raf && !this.dead) this.raf = requestAnimationFrame(() => this.frame()); }
+  componentDidMount() {
+    this.onScroll = () => this.tick();
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    // the sections mount a moment after this page does: pick up their headings once they are in
+    this.t1 = setTimeout(() => { this.collect(); this.tick(); }, 300);
+    this.t2 = setTimeout(() => { this.collect(); this.tick(); }, 1500);
+    this.tick();
+  }
+  componentDidUpdate(prev) { if (prev.transitions !== this.props.transitions) this.tick(); }
+  componentWillUnmount() {
+    this.dead = true;
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    clearTimeout(this.t1); clearTimeout(this.t2);
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+}
+</script>
+</body>
+</html>

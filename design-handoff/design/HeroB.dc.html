@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Nav and hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;display=swap">
+<style>
+body{margin:0;background:#FAFAFA}
+a{color:#0A0A0A}a:hover{color:#0A0A0A}
+.nl{text-decoration:none;text-underline-offset:6px;transition:text-decoration-color 150ms}
+.nl:hover{text-decoration:underline;text-decoration-color:#0A0A0A}
+.cta svg{transition:transform 150ms cubic-bezier(.2,.8,.2,1)}
+.cta:hover{background:#FAFAFA !important;color:#0A0A0A !important;box-shadow:inset 0 0 0 1.5px #0A0A0A}.cta:hover svg{transform:translateX(4px)}
+.cta:focus-visible,.nl:focus-visible{outline:2px solid #0A0A0A;outline-offset:3px}
+@media (max-width:767px){
+.navbar{flex-wrap:wrap;height:auto !important;row-gap:12px;padding-top:16px !important;padding-bottom:12px !important}
+.navlist{order:3;width:100%;overflow-x:auto;justify-content:flex-start !important}
+.n1{top:24px !important;transform:none !important}
+.n2{top:auto !important;bottom:24px !important;transform:none !important}
+.fig{height:78% !important}
+}
+@keyframes jsIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes jsHole{to{background-color:rgba(10,10,10,0)}}
+@keyframes jsFade{to{opacity:0}}
+@keyframes jsLine{to{border-color:rgba(250,250,250,0)}}
+@keyframes jsLineIn{from{border-color:rgba(250,250,250,0)}to{border-color:#FAFAFA}}
+@keyframes jsGrow{from{transform:scale(1)}to{transform:scale(34)}}
+@keyframes heroIn{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.hin{animation:heroIn 1.3s 1.2s cubic-bezier(.2,.8,.2,1) both}
+.nin{animation:navIn .7s 2.05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes inL{from{opacity:0;translate:-140px 0}to{opacity:1;translate:0 0}}
+@keyframes inR{from{opacity:0;translate:140px 0}to{opacity:1;translate:0 0}}
+@keyframes inUp{from{opacity:0;translate:0 120px}to{opacity:1;translate:0 0}}
+.fin{animation:inUp 1s 1.55s cubic-bezier(.2,.8,.2,1) both}
+.jin{animation:inL .9s 1.8s cubic-bezier(.2,.8,.2,1) both}
+.sin{animation:inR .9s 1.8s cubic-bezier(.2,.8,.2,1) both}
+.js-win{animation:jsLineIn .6s .1s ease both,jsHole .4s 1s ease forwards,jsLine .5s 1.3s ease forwards,jsGrow 1.2s 1.2s cubic-bezier(.76,0,.24,1) forwards}
+.js-txt{display:inline-block;animation:jsIn .7s .1s cubic-bezier(.2,.8,.2,1) both,jsFade .3s .95s ease forwards}
+</style>
+</helmet>
+<div style="min-height: 100vh; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FAFAFA; color: #0A0A0A; font-family: Archivo, system-ui, sans-serif">
+
+<header class="navbar {{ navClass }}" style="height: 80px; box-sizing: border-box; padding: 0 clamp(20px, 5.5vw, 80px); display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; z-index: 3">
+<a href="#" aria-label="Home (replays the intro)" onClick="{{ replay }}" style="width: 44px; height: 44px; box-sizing: border-box; border: 1.5px solid #0A0A0A; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; text-decoration: none; flex-shrink: 0">JS</a>
+<nav aria-label="Main" class="navlist" style="display: flex; justify-content: center">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(24px, 3vw, 40px); font-size: 15px; font-weight: 500; white-space: nowrap">
+<li><a class="nl" href="#about" style="color: #0A0A0A">About</a></li>
+<li><a class="nl" href="#work" style="color: #0A0A0A">Work</a></li>
+<li><a class="nl" href="#services" style="color: #0A0A0A">Services</a></li>
+<li><a class="nl" href="#faq" style="color: #0A0A0A">FAQ</a></li>
+</ul>
+</nav>
+<a class="cta" href="#contact" style="height: 44px; padding: 0 20px; border-radius: 999px; background: {{ accent }}; color: #FAFAFA; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none; flex-shrink: 0">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</header>
+
+<section ref="{{ setSection }}" class="{{ heroClass }}" aria-label="Intro" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="flex: 1; min-height: 640px; position: relative; overflow: hidden; perspective: 1400px; perspective-origin: 50% 45%">
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0">Joseph Studio — Njuma Joseph</h1>
+<div ref="{{ setStage }}" style="position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform">
+<div style="position: absolute; inset: 0; transform-origin: 50% 45%; pointer-events: none; transform-style: preserve-3d; transform: {{ backT }}">
+<p class="n1 {{ jClass }}" aria-hidden="true" style="position: absolute; margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; line-height: 0.86; text-transform: uppercase; white-space: nowrap; color: #0A0A0A; left: {{ jLeft }}; top: {{ jTop }}; transform: translateY(-50%); font-size: {{ jSize }}">Joseph</p>
+</div>
+<div style="position: absolute; inset: 0; transform-origin: 50% 45%; pointer-events: none; transform-style: preserve-3d; transform: {{ midT }}">
+<img class="fig {{ fClass }}" src="/_blob/48caad30cc3a88f8f4723c583c658a78" alt="Njuma Joseph" style="position: absolute; left: 50%; bottom: 0; height: min(96%, 880px); width: auto; transform: translateX(-50%); filter: {{ figFilter }}; user-select: none">
+</div>
+<div style="position: absolute; inset: 0; transform-origin: 50% 45%; pointer-events: none; transform-style: preserve-3d; transform: {{ frontT }}">
+<p class="n2 {{ sClass }}" aria-hidden="true" style="position: absolute; margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; line-height: 0.86; text-transform: uppercase; white-space: nowrap; color: #0A0A0A; right: clamp(16px, 2.8vw, 40px); top: 64%; transform: translateY(-50%); font-size: clamp(72px, 15.5vw, 300px)">Studio<span style="display: inline-block; vertical-align: top; font-size: 0.2em; line-height: 1; font-stretch: 100%; font-weight: 700; margin-left: 0.1em; margin-top: 0.2em">™</span></p>
+</div>
+</div>
+</section>
+
+<sc-if value="{{ showIntro }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 50; overflow: hidden; pointer-events: none">
+<div class="js-win" onAnimationEnd="{{ endIntro }}" style="position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; box-sizing: border-box; border: 2px solid #FAFAFA; background: #0A0A0A; box-shadow: 0 0 0 300vmax #0A0A0A; display: flex; align-items: center; justify-content: center">
+<span class="js-txt" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 48px; letter-spacing: -0.02em; color: #FAFAFA">JS</span>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0A0A0A","options":["#0A0A0A","#2B2B2B","#6A6A6A"]},"intro":{"editor":"boolean","default":true},"mono":{"editor":"boolean","default":false},"tilt":{"editor":"range","default":10,"min":0,"max":25,"step":1,"unit":"°"},"depth":{"editor":"range","default":220,"min":0,"max":500,"step":10,"unit":"px"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    if (!this._fns) {
+      this._fns = {
+        setStage: (el) => { this.stage = el; },
+        setSection: (el) => { this.section = el; },
+        onMove: (e) => {
+          if (this.reduce) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          this.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+          this.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+          this.run();
+        },
+        onLeave: () => { this.tx = 0; this.ty = 0; this.run(); },
+        endIntro: (e) => { if (e.animationName === 'jsGrow') this.setState({ introDone: true }); },
+        replay: (e) => { e.preventDefault(); if (!this.reduce && (this.state || {}).introDone) this.setState({ introDone: false }); }
+      };
+    }
+    const d = this.props.depth ?? 220, P = 1400;
+    // Each layer is pushed to its depth, then scaled about the perspective origin so that, at rest, it looks exactly as laid out.
+    const layer = (z) => 'translateZ(' + z + 'px) scale(' + ((P - z) / P).toFixed(4) + ')';
+    const st = this.state || {};
+    const jfs = st.jfs;
+    const intro = (this.props.intro ?? true) && !st.introDone && !st.noIntro;
+    return {
+      accent: this.props.accent ?? '#0A0A0A',
+      figFilter: ((this.props.mono ?? false) ? 'grayscale(1) brightness(1.06) contrast(1.04) ' : '') + 'drop-shadow(0 28px 36px rgba(10, 10, 10, 0.18))',
+      backT: layer(-d), midT: layer(Math.round(d * 0.25)), frontT: layer(Math.round(d * 0.6)),
+      jSize: jfs ? jfs + 'px' : 'clamp(64px, 12vw, 240px)',
+      jLeft: st.jl ? st.jl + 'px' : 'clamp(16px, 2.8vw, 40px)',
+      jTop: st.jt ? st.jt + 'px' : '22%',
+      showIntro: intro, heroClass: intro ? 'hin' : '', navClass: intro ? 'nin' : '',
+      jClass: intro ? 'jin' : '', sClass: intro ? 'sin' : '', fClass: intro ? 'fin' : '',
+      ...this._fns
+    };
+  }
+  componentDidMount() {
+    this.tx = 0; this.ty = 0; this.cx = 0; this.cy = 0;
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (this.reduce) this.setState({ noIntro: true });
+    this.fit();
+    if (window.ResizeObserver && this.section) { this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(this.section); }
+  }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); }
+  // High-angle photo: the head is the narrow part, so JOSEPH sits level with the head and ends just under the hair.
+  fit() {
+    if (!this.section) return;
+    const sw = this.section.clientWidth, sh = this.section.clientHeight;
+    const base = Math.min(300, Math.max(72, 0.155 * sw));
+    const m = Math.min(40, Math.max(16, 0.028 * sw));
+    const JOSEPH_EM = 2.94;
+    const ih = Math.min(0.96 * sh, 880), imgTop = sh - ih;
+    let fs, jl = m, jt = Math.round(0.22 * sh);
+    if (sw < 768) fs = Math.min(base, (sw - 2 * m) / JOSEPH_EM);
+    else {
+      // widest point of the hair, as a share of the photo's height, measured from the cut-out
+      const hairLeft = sw / 2 - ih * 0.12;
+      fs = Math.min(base, (hairLeft - m - Math.max(12, 0.012 * sw)) / JOSEPH_EM);
+      jl = Math.max(m, hairLeft - fs * JOSEPH_EM + fs * 0.2);
+      // centre the name on the head (4%–31% down the photo), never under the nav
+      jt = Math.max(Math.round(fs * 0.45) + 12, Math.round(imgTop + ih * 0.175));
+    }
+    fs = Math.round(Math.max(48, fs)); jl = Math.round(jl);
+    const cur = this.state || {};
+    if (cur.jfs !== fs || cur.jl !== jl || cur.jt !== jt) this.setState({ jfs: fs, jl, jt });
+  }
+  run() {
+    if (this.raf || this.dead) return;
+    const tick = () => {
+      this.raf = 0;
+      if (this.dead || !this.stage) return;
+      this.cx += (this.tx - this.cx) * 0.08;
+      this.cy += (this.ty - this.cy) * 0.08;
+      const t = this.props.tilt ?? 10;
+      this.stage.style.transform = 'rotateY(' + (this.cx * t).toFixed(3) + 'deg) rotateX(' + (-this.cy * t * 0.6).toFixed(3) + 'deg)';
+      if (Math.abs(this.tx - this.cx) > 0.0005 || Math.abs(this.ty - this.cy) > 0.0005) this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+}
+</script>
+</body>
+</html>

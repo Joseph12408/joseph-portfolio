@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio system and spec sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAFAFA}
+a{color:#0A0A0A}a:hover{color:#0A0A0A}
+p,h1,h2,h3{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 80px; background: #FAFAFA; color: #0A0A0A; font-family: Archivo, system-ui, sans-serif">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; padding-bottom: 56px; border-bottom: 1px solid #DADADA">
+<div style="display: flex; flex-direction: column; gap: 24px; max-width: 860px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6A6A6A">Portfolio · Design system v0.1 · “Monochrome”</p>
+<h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 96px; font-weight: 500; line-height: 0.95; letter-spacing: -0.04em">System &amp; spec sheet</h1>
+<p style="font-size: 20px; line-height: 1.6; color: #6A6A6A">A bright, monochrome foundation: white ground, ash greys and black. No accent colour: contrast, scale and the photo do the work. The nav and hero are built only from these tokens, so changing a token here changes it everywhere.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6A6A6A; text-align: right">
+<p>Status — <span style="color: #0A0A0A">Draft</span></p>
+<p>Scope — <span style="color: #0A0A0A">Nav + Hero</span></p>
+<p>Next — <span style="color: #0A0A0A">About section</span></p>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding: 56px 0; border-bottom: 1px solid #DADADA">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0A0A0A">01</p>
+<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 500; letter-spacing: -0.02em">Color</h2>
+<p style="font-size: 15px; line-height: 1.6; color: #6A6A6A">White ground, ash greys, black type. Black is the only accent: the CTA, the current page and the focus ring.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ swatches }}" as="s" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="height: 160px; box-sizing: border-box; padding: 16px; border: 1px solid #DADADA; display: flex; flex-direction: column; justify-content: space-between; background: {{ s.hex }}; color: {{ s.fg }}">
+<p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 500">{{ s.name }}</p>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">{{ s.hex }}</p>
+</div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A6A6A">{{ s.token }}</p>
+<p style="font-size: 14px; line-height: 1.5">{{ s.role }}</p>
+<p style="font-size: 12px; color: #6A6A6A">{{ s.note }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding: 56px 0; border-bottom: 1px solid #DADADA">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0A0A0A">02</p>
+<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 500; letter-spacing: -0.02em">Typography</h2>
+<p style="font-size: 15px; line-height: 1.6; color: #6A6A6A">Archivo, condensed and in caps, for the hero names and for all reading text. Bricolage Grotesque for headings. IBM Plex Mono for labels and small metadata.</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 280px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #DADADA">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">Display</p>
+<p style="font-family: Archivo, sans-serif; font-stretch: 62%; font-size: 128px; font-weight: 900; line-height: 0.9; letter-spacing: 0; text-transform: uppercase">Joseph</p>
+<p style="font-size: 13px; line-height: 1.6; color: #6A6A6A">Archivo 900 · 62% width · ALL CAPS · clamp(72px, 15.5vw, 300px) · LH 0.86 · hero name only</p>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 280px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #DADADA">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">H1</p>
+<p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 500; line-height: 1; letter-spacing: -0.03em">Selected work</p>
+<p style="font-size: 13px; line-height: 1.6; color: #6A6A6A">Bricolage Grotesque 500 · 64px (40px mobile) · LH 1.0 · −3%</p>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 280px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #DADADA">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">H2</p>
+<p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em">How I work</p>
+<p style="font-size: 13px; line-height: 1.6; color: #6A6A6A">Bricolage Grotesque 500 · 40px (28px mobile) · LH 1.1 · −2%</p>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 280px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #DADADA">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">H3</p>
+<p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em">Project title</p>
+<p style="font-size: 13px; line-height: 1.6; color: #6A6A6A">Bricolage Grotesque 500 · 24px · LH 1.3 · −1%</p>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 280px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #DADADA">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">Body L</p>
+<p style="font-size: 20px; line-height: 1.6">Intro paragraphs and section leads sit at this size.</p>
+<p style="font-size: 13px; line-height: 1.6; color: #6A6A6A">Archivo 400 · 20px · LH 1.6 · max 60ch</p>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 280px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #DADADA">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">Body</p>
+<p style="font-size: 16px; line-height: 1.6">Default reading text for cards, FAQ answers and case studies.</p>
+<p style="font-size: 13px; line-height: 1.6; color: #6A6A6A">Archivo 400 · 16px · LH 1.6 · nav links: Archivo 500 · 15px</p>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 280px; gap: 24px; align-items: baseline; padding: 20px 0">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">Label</p>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em">Case study · 2026 · Web</p>
+<p style="font-size: 13px; line-height: 1.6; color: #6A6A6A">IBM Plex Mono 500 · 12px · uppercase · +12%</p>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding: 56px 0; border-bottom: 1px solid #DADADA">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0A0A0A">03</p>
+<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 500; letter-spacing: -0.02em">Space, layout &amp; motion</h2>
+<p style="font-size: 15px; line-height: 1.6; color: #6A6A6A">4px base unit. Section padding is 128px desktop and 64px mobile.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A; padding-bottom: 6px">Spacing scale</h3>
+<sc-for list="{{ spacing }}" as="sp" hint-placeholder-count="10">
+<div style="display: flex; align-items: center; gap: 16px">
+<p style="width: 80px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A6A6A">{{ sp.token }}</p>
+<div style="height: 10px; background: #0A0A0A; width: {{ sp.w }}"></div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">{{ sp.v }}</p>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column">
+<h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A; padding-bottom: 12px">Grid &amp; breakpoints · max width 1280px</h3>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A6A6A"><span>Screen</span><span>Columns</span><span>Margin</span><span>Gutter</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-size: 14px"><span>≥ 1200</span><span>12</span><span>80px</span><span>24px</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-size: 14px"><span>768–1199</span><span>8</span><span>40px</span><span>20px</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-size: 14px"><span>&lt; 768</span><span>4</span><span>20px</span><span>16px</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">Radii</h3>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="height: 56px; border: 1px solid #0A0A0A"></div><p style="font-size: 13px; color: #6A6A6A">0 · images, cards</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="height: 56px; border: 1px solid #0A0A0A; border-radius: 6px"></div><p style="font-size: 13px; color: #6A6A6A">6px · inputs</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 1"><div style="height: 56px; border: 1px solid #0A0A0A; border-radius: 999px"></div><p style="font-size: 13px; color: #6A6A6A">Pill · CTA, tags</p></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A; padding-bottom: 12px">Motion · ease cubic-bezier(0.2, 0.8, 0.2, 1)</h3>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A6A6A">150ms</span><span>Hover, color, underline</span></div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A6A6A">300ms</span><span>Nav background, section reveals</span></div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A6A6A">600ms</span><span>Hero tilt easing toward the cursor and back to flat</span></div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid #DADADA; font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6A6A6A">1200ms</span><span>Intro: logo frame expanding to reveal the hero (ease cubic-bezier(0.76, 0, 0.24, 1))</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding: 56px 0; border-bottom: 1px solid #DADADA">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0A0A0A">04</p>
+<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 500; letter-spacing: -0.02em">Components</h2>
+<p style="font-size: 15px; line-height: 1.6; color: #6A6A6A">The three pieces the nav needs, with their states.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="background: #F0F0F0; border: 1px solid #DADADA; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">Logo mark</p>
+<div style="height: 96px; display: flex; align-items: center; gap: 24px">
+<div style="width: 44px; height: 44px; box-sizing: border-box; border: 1.5px solid #0A0A0A; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em">JS</div>
+<div style="width: 32px; height: 32px; box-sizing: border-box; border: 1.5px solid #0A0A0A; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 12px">JS</div>
+</div>
+<p style="font-size: 14px; line-height: 1.6; color: #6A6A6A">Placeholder monogram until your logo is in. 44px in the nav, 32px minimum. Clear space: half its height.</p>
+</div>
+<div style="background: #F0F0F0; border: 1px solid #DADADA; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">Nav link · default / hover / current</p>
+<div style="height: 96px; display: flex; align-items: center; gap: 32px; font-size: 15px; font-weight: 500">
+<a href="#" style="text-decoration: none; color: #0A0A0A">About</a>
+<a href="#" style="color: #0A0A0A; text-decoration: underline; text-decoration-color: #0A0A0A; text-underline-offset: 6px">Work</a>
+<a href="#" aria-current="page" style="text-decoration: none; color: #0A0A0A; display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 999px; background: #0A0A0A"></span>FAQ</a>
+</div>
+<p style="font-size: 14px; line-height: 1.6; color: #6A6A6A">Archivo 500 · 15px · 40px apart. Hover: 1px black underline in 150ms. Current page: black dot.</p>
+</div>
+<div style="background: #F0F0F0; border: 1px solid #DADADA; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #6A6A6A">CTA · default / hover / focus</p>
+<div style="height: 96px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<a href="#" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #0A0A0A; color: #FAFAFA; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+<a href="#" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #FAFAFA; color: #0A0A0A; box-shadow: inset 0 0 0 1.5px #0A0A0A; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; text-decoration: none">Let’s talk <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+<a href="#" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #0A0A0A; color: #FAFAFA; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none; outline: 2px solid #0A0A0A; outline-offset: 3px">Let’s talk</a>
+</div>
+<p style="font-size: 14px; line-height: 1.6; color: #6A6A6A">44px tall, pill, white on black (19:1). Hover flips to white with a black outline and the arrow slides 4px right. Focus ring in black.</p>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding: 56px 0 0">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0A0A0A">05</p>
+<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 500; letter-spacing: -0.02em">Spec · Nav + Hero</h2>
+<p style="font-size: 15px; line-height: 1.6; color: #6A6A6A">The build brief for section one. See the Nav + Hero artboard for the working version.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px">
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Nav</p><p style="font-size: 15px; line-height: 1.6">80px tall. Logo far left, links centred, “Let’s talk” far right. Sticks on scroll with White at 85% and a 12px blur.</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Links</p><p style="font-size: 15px; line-height: 1.6">About · Work · Services · FAQ (placeholder set; edit to match your wireframe).</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Layout</p><p style="font-size: 15px; line-height: 1.6">Fills the screen (min 640px). “JOSEPH” is sized to the space left of the figure and tucked about a fifth of a letter-height under her hair, so it reads in full but she overlaps its end. “STUDIO™” sits 40px from the right edge and runs in front of the figure. Joseph a little above middle, Studio a little below. The real name stays in a hidden h1 (“Joseph Studio — Njuma Joseph”) for search and screen readers.</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Portrait</p><p style="font-size: 15px; line-height: 1.6">The cutout photo (background removed), centred and standing on the bottom edge, up to 880px tall, with a soft shadow. For now it’s the reference photo as a pose stand-in; replace it with you in the same pose.</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Interaction</p><p style="font-size: 15px; line-height: 1.6">3D parallax tilt: the whole hero tilts up to 10° toward the cursor. Three layers at different depths: JOSEPH 220px back, the photo 55px forward, STUDIO™ 130px forward. They slide against each other as it tilts; at rest each looks exactly as laid out. Eases back to flat when the cursor leaves.</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Intro</p><p style="font-size: 15px; line-height: 1.6">Logo window reveal (about 2.4s). Black screen; the JS square fades in; its inside turns into a window onto the hero, the letters fade, then the frame expands until the hero fills the screen. As the frame opens, the hero settles from 108% to 100%; the figure rises in from below, JOSEPH slides in from the left and STUDIO™ from the right, and the nav drops in last. Plays once per load; clicking the JS logo replays it.</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Reduced motion</p><p style="font-size: 15px; line-height: 1.6">No intro and no tilt: the hero shows straight away and stays flat.</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Mobile</p><p style="font-size: 15px; line-height: 1.6">Below 768px the names stack: first above the portrait, last below. Links move to a scrolling row under the logo.</p></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid #DADADA"><p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #6A6A6A">Your photo</p><p style="font-size: 15px; line-height: 1.6">High-angle pose, background removed (transparent PNG), at least 1600px tall so it stays sharp at full size.</p></div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const swatches = [
+      { name: 'White', token: '--white', hex: '#FAFAFA', fg: '#0A0A0A', role: 'Page background', note: 'A hair off pure white' },
+      { name: 'Mist', token: '--mist', hex: '#F0F0F0', fg: '#0A0A0A', role: 'Cards, raised areas', note: 'One step down from White' },
+      { name: 'Line', token: '--line', hex: '#DADADA', fg: '#0A0A0A', role: 'Borders, dividers', note: 'Never for text' },
+      { name: 'Ash', token: '--ash', hex: '#6A6A6A', fg: '#FAFAFA', role: 'Secondary text, captions', note: '5.2:1 on White, 4.8:1 on Mist' },
+      { name: 'Black', token: '--black', hex: '#0A0A0A', fg: '#FAFAFA', role: 'Text, CTA, focus', note: '19:1 on White' }
+    ];
+    const spacing = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128].map((v, i) => ({ token: '--space-' + (i + 1), v: v + 'px', w: (v * 2.4) + 'px' }));
+    return { swatches, spacing };
+  }
+}
+</script>
+</body>
+</html>

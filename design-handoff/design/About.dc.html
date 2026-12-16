@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who I am</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAFAFA}
+a{color:#0A0A0A}a:hover{color:#6A6A6A}
+p,h2{margin:0}
+.w{color:#CFCFCF;transition:color .6s cubic-bezier(.2,.8,.2,1)}.rv .w{color:#0A0A0A}
+.blk{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.rv .blk{opacity:1;transform:none}
+.trk{opacity:0;transform:scale(1.7);transition:opacity .25s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv .trk{opacity:1;transform:none}
+.trk .bx{animation:jit 1.6s steps(1) infinite}
+.trk.on .bx{border-width:2px;border-style:solid}.trk.on .lb{background:#0A0A0A;color:#FAFAFA}.trk.dim{opacity:.3 !important}
+@keyframes jit{0%{translate:0 0}20%{translate:1px -1px}40%{translate:-1px 0}60%{translate:0 1px}80%{translate:1px 1px}}
+.sg{scale:0 1;transition:scale .5s cubic-bezier(.65,0,.35,1),opacity .3s}.rv .sg{scale:1 1}
+.big{transition:font-stretch .6s cubic-bezier(.2,.8,.2,1)}.hv:hover .big{font-stretch:82%}
+@media (max-width:899px){.ab-stage{grid-template-columns:minmax(0,1fr) !important;row-gap:48px}.ab-col{padding-top:0 !important}.ab-lines,.ab-cur{display:none}.ab-fig{max-width:300px;justify-self:center}}
+@media (prefers-reduced-motion:reduce){.w,.blk,.trk,.sg{transition:none !important}.trk .bx{animation:none}}
+.shh{margin:0;display:flex;align-items:flex-start;gap:clamp(8px,1vw,16px);font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;font-size:clamp(88px,14vw,220px);line-height:.8;text-transform:uppercase;letter-spacing:0;color:#0A0A0A}
+.shm{display:block;overflow:hidden;padding-bottom:.03em}
+.sht{display:block;translate:0 105%;transition:translate 1.1s cubic-bezier(.16,1,.3,1)}.rv .sht{translate:0 0}
+.shn{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;font-stretch:100%;letter-spacing:.08em;line-height:1;color:#6A6A6A;padding-top:.5em;opacity:0;transition:opacity .6s ease .5s}.rv .shn{opacity:1}
+.shl{height:1px;background:#0A0A0A;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.76,0,.24,1) .2s}.rv .shl{transform:scaleX(1)}
+.shi{opacity:0;translate:0 20px;transition:opacity .9s cubic-bezier(.16,1,.3,1) .45s,translate 1s cubic-bezier(.16,1,.3,1) .45s}.rv .shi{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.sht,.shn,.shl,.shi{transition:none !important}}
+</style>
+</helmet>
+<section id="about" ref="{{ setRoot }}" class="{{ rvClass }}" aria-labelledby="about-title" style="overflow-x: clip; background: #FAFAFA; color: #0A0A0A; font-family: Archivo, system-ui, sans-serif; padding: clamp(64px, 9vw, 128px) clamp(20px, 5.5vw, 80px)">
+<div style="max-width: 1280px; margin: 0 auto clamp(48px, 6vw, 88px)">
+<div style="display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px)">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; flex-wrap: wrap">
+<h2 id="about-title" class="shh"><span class="shm"><span class="sht">Who I am</span></span><span class="shn" aria-hidden="true">(02)</span></h2>
+<p class="shi" style="font-size: 17px; line-height: 1.55; max-width: 36ch; color: #3A3A3A; padding-bottom: 0.8em">The person behind Joseph Studio™.</p>
+</div>
+<div class="shl"></div>
+</div>
+</div>
+<div class="ab-stage" ref="{{ setStage }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position: relative; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px) minmax(0, 1fr); column-gap: clamp(32px, 5.5vw, 72px)">
+
+<div class="ab-lines" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="0">
+<div class="sg" style="position: absolute; left: {{ l.s1x }}; top: {{ l.s1y }}; width: {{ l.s1w }}; height: 0; border-top: {{ l.bw }} solid #0A0A0A; transform-origin: {{ l.s1o }}; opacity: {{ l.op }}; transition-delay: {{ l.d1 }}"></div>
+<div class="sg" style="position: absolute; left: {{ l.s2x }}; top: {{ l.s2y }}; width: {{ l.s2w }}; height: 0; border-top: {{ l.bw }} solid #0A0A0A; transform-origin: 0 0; transform: {{ l.s2r }}; opacity: {{ l.op }}; transition-delay: {{ l.d2 }}"></div>
+<div style="position: absolute; left: {{ l.dx }}; top: {{ l.dy }}; width: 6px; height: 6px; border-radius: 999px; background: #0A0A0A; opacity: {{ l.dot }}; transition: opacity .3s {{ l.d1 }}"></div>
+</sc-for>
+</div>
+
+<div class="ab-col" style="display: flex; flex-direction: column; gap: 48px">
+<div class="blk" ref="{{ setA }}" onPointerEnter="{{ hHead }}" onPointerLeave="{{ hOff }}" style="transition-delay: 0.9s">
+<div style="display: flex; flex-direction: column; gap: 20px; opacity: {{ oHead }}; transition: opacity .3s">
+<p style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 500; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; letter-spacing: -0.02em"><span class="w" style="transition-delay: 900ms">I’m</span> <span class="w" style="transition-delay: 940ms">Joseph,</span> <span class="w" style="transition-delay: 980ms">a</span> <span class="w" style="transition-delay: 1020ms">software</span> <span class="w" style="transition-delay: 1060ms">engineer</span> <span class="w" style="transition-delay: 1100ms">and</span> <span class="w" style="transition-delay: 1140ms">founder.</span> <span class="w" style="transition-delay: 1180ms">I</span> <span class="w" style="transition-delay: 1220ms">design</span> <span class="w" style="transition-delay: 1260ms">and</span> <span class="w" style="transition-delay: 1300ms">build</span> <span class="w" style="transition-delay: 1340ms">websites</span> <span class="w" style="transition-delay: 1380ms">and</span> <span class="w" style="transition-delay: 1420ms">products</span> <span class="w" style="transition-delay: 1460ms">with</span> <span class="w" style="transition-delay: 1500ms">taste,</span> <span class="w" style="transition-delay: 1540ms">and</span> <span class="w" style="transition-delay: 1580ms">I</span> <span class="w" style="transition-delay: 1620ms">deliver</span> <span class="w" style="transition-delay: 1660ms">fast.</span></p>
+</div>
+</div>
+<div class="blk hv" ref="{{ setC }}" onPointerEnter="{{ hBag }}" onPointerLeave="{{ hOff }}" style="transition-delay: 1.35s">
+<div style="display: flex; flex-direction: column; gap: 14px; opacity: {{ oBag }}; transition: opacity .3s">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: #6A6A6A">T-03 · 02</p>
+<p class="big" style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(56px, 6vw, 96px); line-height: 0.86; text-transform: uppercase">Founder</p>
+<p style="font-size: 17px; line-height: 1.55; max-width: 32ch">Of <a href="https://shortlist.ink" target="_blank" rel="noopener" style="color: #0A0A0A; text-underline-offset: 4px">Shortlist ↗</a>, so I think like a business owner, not only like a developer.</p>
+</div>
+</div>
+<div class="blk" style="transition-delay: 1.8s; margin-top: auto; display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase">
+<span style="width: 8px; height: 8px; border-radius: 999px; background: #0A0A0A"></span>
+<p>Working with clients and teams worldwide</p>
+</div>
+</div>
+
+<div class="ab-fig" ref="{{ setFig }}" style="position: relative; width: 100%; aspect-ratio: 350 / 860; align-self: start">
+<img src="/_blob/f8830b361a2be3e76626d87c6c8cc773" alt="Joseph, standing with one hand on his hip and a bag on his shoulder" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(10, 10, 10, 0.16)); opacity: {{ photoOp }}">
+<img src="{{ bakedSrc }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: {{ bakedOp }}">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; display: block; opacity: {{ canvasOp }}"></canvas>
+<sc-for list="{{ trackers }}" as="t" hint-placeholder-count="4">
+<div class="trk {{ t.cls }}" onPointerEnter="{{ t.enter }}" onPointerLeave="{{ t.leave }}" style="position: absolute; left: {{ t.l }}; top: {{ t.t }}; width: {{ t.w }}; height: {{ t.h }}; transition-delay: {{ t.delay }}">
+<div class="bx" style="position: absolute; inset: 0; border: 1px dashed #0A0A0A; box-sizing: border-box"></div>
+<p class="lb" style="position: absolute; left: -1px; bottom: 100%; margin-bottom: 4px; padding: 2px 5px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.06em; white-space: nowrap; background: #FAFAFA; border: 1px solid #0A0A0A; transition: background .2s, color .2s">{{ t.id }} {{ t.name }}</p>
+<p style="position: absolute; left: 0; top: 100%; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #0A0A0A; white-space: nowrap; background: rgba(250, 250, 250, 0.85); padding: 0 3px">{{ t.read }}</p>
+</div>
+</sc-for>
+</div>
+
+<div class="ab-col" style="display: flex; flex-direction: column; gap: 48px; padding-top: clamp(120px, 15vw, 210px)">
+<div class="blk hv" ref="{{ setB }}" onPointerEnter="{{ hHand }}" onPointerLeave="{{ hOff }}" style="transition-delay: 1.2s">
+<div style="display: flex; flex-direction: column; gap: 14px; opacity: {{ oHand }}; transition: opacity .3s">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: #6A6A6A">T-02 · 01</p>
+<p class="big" style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(56px, 6vw, 96px); line-height: 0.86; text-transform: uppercase">4 yrs</p>
+<p style="font-size: 17px; line-height: 1.55; max-width: 32ch">Designing and building for the web, from first sketch to shipped product.</p>
+</div>
+</div>
+<div class="blk hv" ref="{{ setD }}" onPointerEnter="{{ hShoe }}" onPointerLeave="{{ hOff }}" style="transition-delay: 1.5s; margin-top: auto">
+<div style="display: flex; flex-direction: column; gap: 14px; opacity: {{ oShoe }}; transition: opacity .3s">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: #6A6A6A">T-04 · 03</p>
+<p class="big" style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(56px, 6vw, 96px); line-height: 0.86; text-transform: uppercase">Engineer</p>
+<p style="font-size: 17px; line-height: 1.55; max-width: 32ch">Trained at the Faculty of Engineering &amp; Technology, University of Buea.</p>
+</div>
+</div>
+</div>
+
+<div class="ab-cur" ref="{{ setCur }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 52px; height: 52px; border: 1px solid #0A0A0A; box-sizing: border-box; pointer-events: none; opacity: 0; transition: opacity .2s">
+<p ref="{{ setCurTxt }}" style="position: absolute; left: calc(100% + 6px); top: -1px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; white-space: nowrap; background: #0A0A0A; color: #FAFAFA; padding: 2px 5px">CUR</p>
+</div>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pixelate":{"editor":"boolean","default":false},"colour":{"editor":"boolean","default":true},"levels":{"editor":"range","default":6,"min":2,"max":8,"step":1},"pixel":{"editor":"range","default":3,"min":2,"max":8,"step":1,"unit":"px"},"contrast":{"editor":"range","default":1.1,"min":0.8,"max":2.2,"step":0.05},"brightness":{"editor":"range","default":0,"min":-0.3,"max":0.3,"step":0.02},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.T) return;
+    // Where each tracker sits on the photo (fractions of the figure box) and which text block it points to.
+    this.T = [
+      { k: 'head', id: 'T-01', name: 'HEAD', x: 0.25, y: 0.02, w: 0.28, h: 0.13, side: 'left', conf: 0.98 },
+      { k: 'hand', id: 'T-02', name: 'HAND', x: 0.60, y: 0.305, w: 0.20, h: 0.085, side: 'right', conf: 0.93 },
+      { k: 'bag', id: 'T-03', name: 'BAG', x: 0.07, y: 0.345, w: 0.21, h: 0.14, side: 'left', conf: 0.89 },
+      { k: 'shoe', id: 'T-04', name: 'SHOES', x: 0.26, y: 0.845, w: 0.46, h: 0.135, side: 'right', conf: 0.91 }
+    ];
+    const ref = (n) => (el) => { this[n] = el; };
+    this.f = {
+      setRoot: ref('root'), setStage: ref('stage'), setFig: ref('fig'), setCanvas: ref('canvas'),
+      setA: ref('bHead'), setB: ref('bHand'), setC: ref('bBag'), setD: ref('bShoe'), setCur: ref('cur'), setCurTxt: ref('curTxt'),
+      hHead: () => this.setState({ hl: 'head' }), hHand: () => this.setState({ hl: 'hand' }),
+      hBag: () => this.setState({ hl: 'bag' }), hShoe: () => this.setState({ hl: 'shoe' }), hOff: () => this.setState({ hl: null }),
+      onMove: (e) => {
+        if (e.pointerType === 'touch' || !this.stage || !this.cur) return;
+        const r = this.stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        this.cur.style.transform = 'translate(' + (x - 26) + 'px,' + (y - 26) + 'px)';
+        this.cur.style.opacity = '1';
+        if (this.curTxt) this.curTxt.textContent = 'CUR x' + (x / r.width).toFixed(3).slice(1) + ' y' + (y / r.height).toFixed(3).slice(1);
+      },
+      onLeave: () => { if (this.cur) this.cur.style.opacity = '0'; }
+    };
+    this.T.forEach((t) => { t.enter = () => this.setState({ hl: t.k }); });
+  }
+  renderVals() {
+    this.setup();
+    const pix = !!this.props.pixelate;
+    const s = { inView: false, hl: null, lines: [], tick: 0, fallback: false, ...(this.state || {}) }, hl = s.hl;
+    const op = (k) => (hl && hl !== k ? 0.3 : 1);
+    const trackers = this.T.map((t, i) => {
+      const n = (a) => (Math.sin(s.tick * (1.3 + i * 0.4) + a) * 0.003);
+      return {
+        id: t.id, name: t.name, enter: t.enter, leave: this.f.hOff,
+        l: t.x * 100 + '%', t: t.y * 100 + '%', w: t.w * 100 + '%', h: t.h * 100 + '%',
+        cls: hl === t.k ? 'on' : (hl ? 'dim' : ''), delay: (0.15 + i * 0.12) + 's',
+        read: 'x' + (t.x + t.w / 2 + n(1)).toFixed(3).slice(1) + ' y' + (t.y + t.h / 2 + n(2)).toFixed(3).slice(1) + ' · ' + (t.conf + n(3) * 3).toFixed(2)
+      };
+    });
+    const lines = s.lines.map((l, i) => {
+      const len = Math.hypot(l.bx - l.kx, l.ty - l.ay), ang = Math.atan2(l.ty - l.ay, l.bx - l.kx);
+      const on = hl === l.k;
+      return {
+        s1x: Math.min(l.ax, l.kx) + 'px', s1y: l.ay + 'px', s1w: Math.abs(l.kx - l.ax) + 'px', s1o: l.kx > l.ax ? '0 0' : '100% 0',
+        s2x: l.kx + 'px', s2y: l.ay + 'px', s2w: len.toFixed(1) + 'px', s2r: 'rotate(' + ang.toFixed(4) + 'rad)',
+        dx: (l.ax - 3) + 'px', dy: (l.ay - 3) + 'px',
+        d1: (0.55 + i * 0.12) + 's', d2: (0.8 + i * 0.12) + 's',
+        bw: on ? '1.5px' : '1px', op: hl ? (on ? 1 : 0.15) : 0.55, dot: s.inView ? (hl && !on ? 0.15 : 1) : 0
+      };
+    });
+    return {
+      ...this.f, trackers, lines, photoOp: pix ? 0 : 1, canvasOp: pix ? 1 : 0, bakedOp: pix && !s.live ? 1 : 0,
+      bakedSrc: (this.props.colour ?? true) ? '/_blob/aaaeb2d8a1cc069e33d683e6a598f73b' : '/_blob/8e534e21f502954fa2c1142512a9cfc6', rvClass: s.inView ? 'rv' : '',
+      oHead: op('head'), oHand: op('hand'), oBag: op('bag'), oShoe: op('shoe')
+    };
+  }
+  componentDidMount() {
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.img = new Image();
+    this.img.onload = () => this.dither();
+    this.img.onerror = () => this.setState({ fallback: true });
+    this.img.src = '/_blob/f8830b361a2be3e76626d87c6c8cc773';
+    if (window.ResizeObserver && this.stage) { this.ro = new ResizeObserver(() => { this.measure(); this.dither(); }); this.ro.observe(this.stage); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.measure());
+    this.measure();
+    const show = () => {
+      if (this.shown) return; this.shown = true;
+      this.setState({ inView: true });
+      if (!this.reduce) this.timer = setInterval(() => this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 }), 180);
+    };
+    if (!window.IntersectionObserver || !this.root) show();
+    else {
+      this.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { show(); this.io.disconnect(); } }, { threshold: 0.15 });
+      this.io.observe(this.root);
+      // Safety net: if the observer stays silent but the section is on screen, reveal anyway.
+      this.safety = setTimeout(() => {
+        const r = this.root && this.root.getBoundingClientRect();
+        if (r && r.top < window.innerHeight && r.bottom > 0) show();
+      }, 1200);
+    }
+  }
+  componentDidUpdate(prev) {
+    const p = this.props;
+    if (prev.pixel !== p.pixel || prev.contrast !== p.contrast || prev.brightness !== p.brightness || prev.colour !== p.colour || prev.levels !== p.levels || prev.pixelate !== p.pixelate) this.dither();
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.safety); if (this.io) this.io.disconnect(); if (this.ro) this.ro.disconnect(); }
+  // Lines run from the side of each text block to the facing edge of its tracker box.
+  measure() {
+    if (!this.stage || !this.fig) return;
+    const S = this.stage.getBoundingClientRect(), F = this.fig.getBoundingClientRect();
+    const cur = (this.state && this.state.lines) || [];
+    if (S.width < 900) { if (cur.length) this.setState({ lines: [] }); return; }
+    const blocks = { head: this.bHead, hand: this.bHand, bag: this.bBag, shoe: this.bShoe };
+    const lines = [];
+    this.T.forEach((t) => {
+      const b = blocks[t.k]; if (!b) return;
+      const B = b.getBoundingClientRect();
+      const ty = F.top - S.top + (t.y + t.h / 2) * F.height;
+      const left = t.side === 'left';
+      const bx = left ? F.left - S.left + t.x * F.width : F.left - S.left + (t.x + t.w) * F.width;
+      const ax = left ? B.right - S.left + 16 : B.left - S.left - 16;
+      const ay = Math.min(Math.max(ty, B.top - S.top + 12), B.bottom - S.top - 12);
+      const kx = left ? ax + 28 : ax - 28;
+      const R = (v) => Math.round(v * 10) / 10;
+      lines.push({ k: t.k, ax: R(ax), ay: R(ay), kx: R(kx), bx: R(bx), ty: R(ty) });
+    });
+    if (JSON.stringify(lines) !== JSON.stringify(cur)) this.setState({ lines });
+  }
+  // Live Atkinson dither of the cutout. Colour mode keeps the photo's own colours (each channel stepped to a few levels);
+  // 1-bit mode is pure black and white. A 1px dark outline keeps the white shirt's shape on the white page.
+  dither() {
+    const c = this.canvas, img = this.img, fig = this.fig;
+    if (!c || !img || !img.complete || !img.naturalWidth || !fig || !this.props.pixelate) return;
+    const px = Math.max(2, this.props.pixel ?? 3), br = this.props.brightness ?? 0;
+    const colour = this.props.colour ?? true, lv = Math.max(2, Math.round(this.props.levels ?? 6));
+    const con = this.props.contrast ?? 1.1;
+    const W = Math.max(8, Math.round(fig.clientWidth / px)), H = Math.max(8, Math.round(fig.clientHeight / px));
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const o = off.getContext('2d'); o.drawImage(img, 0, 0, W, H);
+    let d; try { d = o.getImageData(0, 0, W, H); } catch (e) { this.setState({ fallback: true }); return; }
+    const a = d.data, n = W * H, CH = colour ? 3 : 1, L = new Float32Array(n * CH), M = new Uint8Array(n), E = new Uint8Array(n);
+    const adj = (v) => Math.min(1, Math.max(0, (v - 0.5) * con + 0.5 + br));
+    for (let i = 0; i < n; i++) {
+      M[i] = a[i * 4 + 3] >= 128 ? 1 : 0;
+      if (colour) for (let k = 0; k < 3; k++) L[i * 3 + k] = adj(a[i * 4 + k] / 255);
+      else L[i] = adj((0.3 * a[i * 4] + 0.59 * a[i * 4 + 1] + 0.11 * a[i * 4 + 2]) / 255);
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x; if (!M[i]) continue;
+      if (x === 0 || y === 0 || x === W - 1 || y === H - 1 || !M[i - 1] || !M[i + 1] || !M[i - W] || !M[i + W]) E[i] = 1;
+    }
+    const spread = [[1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]], steps = colour ? lv - 1 : 1;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, j = i * 4;
+      if (!M[i]) { a[j + 3] = 0; continue; }
+      a[j + 3] = 255;
+      if (E[i]) { a[j] = a[j + 1] = a[j + 2] = 10; continue; }
+      for (let k = 0; k < CH; k++) {
+        const v = L[i * CH + k], q = Math.round(Math.min(1, Math.max(0, v)) * steps) / steps, err = (v - q) / 8;
+        for (const [dx, dy] of spread) { const xx = x + dx, yy = y + dy; if (xx >= 0 && xx < W && yy < H) { const t = yy * W + xx; if (M[t] && !E[t]) L[t * CH + k] += err; } }
+        if (colour) a[j + k] = Math.round(q * 255);
+        else a[j] = a[j + 1] = a[j + 2] = q ? 250 : 10;
+      }
+    }
+    c.width = W; c.height = H; c.getContext('2d').putImageData(d, 0, 0);
+    if (!(this.state && this.state.live)) this.setState({ live: true });
+  }
+}
+</script>
+</body>
+</html>
