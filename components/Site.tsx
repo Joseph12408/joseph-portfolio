@@ -51,9 +51,12 @@ function enableTransitions(root: HTMLElement, hero: HTMLElement, host: HTMLEleme
   const scenes: (Scene | null)[] = BUILDERS.map(() => null);
   let queued: number[] = [];
   let warmers: ScrollTrigger[] = [];
+  let triggers: ScrollTrigger[] = [];
 
-  const build = (i: number) => {
-    const st = triggers[i];
+  // ScrollTrigger can fire onToggle while a trigger is still being created (when the page loads already
+  // scrolled into a transition), so the trigger is passed in directly rather than read from `triggers`.
+  const build = (i: number, st: ScrollTrigger | undefined = triggers[i]) => {
+    if (!st) return;
     const layer = layers[i];
     layer.replaceChildren();
     layer.className = "scene";
@@ -69,7 +72,7 @@ function enableTransitions(root: HTMLElement, hero: HTMLElement, host: HTMLEleme
     scenes[i] = scene;
   };
 
-  const triggers = spacers.map((sp, i) =>
+  triggers = spacers.map((sp, i) =>
     ScrollTrigger.create({
       trigger: sp,
       // The first one starts a pixel in, so the live hero (intro, tilt) is what shows at the very top.
@@ -79,7 +82,7 @@ function enableTransitions(root: HTMLElement, hero: HTMLElement, host: HTMLEleme
         if (self.isActive) {
           forceReveal(As[i].id);
           forceReveal(secs[i].id);
-          if (!scenes[i]) build(i);
+          if (!scenes[i]) build(i, self);
         }
         layers[i].classList.toggle("on", !!self.isActive);
       },
