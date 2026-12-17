@@ -2069,6 +2069,29 @@ a {
   outline: 2px solid var(--white);
   outline-offset: 3px;
 }
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.ct-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.ct-err {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #ff9b8f;
+  max-width: 52ch;
+}
 .ok {
   padding: 24px 0 8px;
   display: flex;

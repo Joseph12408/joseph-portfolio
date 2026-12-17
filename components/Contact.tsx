@@ -7,14 +7,17 @@ import { scrollToTarget } from "./SmoothScroll";
 const EMAIL = "josephnjuma793@gmail.com";
 
 // Social links show only the platform name; the handle lives in the URL alone.
-// LinkedIn shows up once its URL is filled in.
-const LINKEDIN_URL: string | null = null;
+// WhatsApp comes first: it's what most people reach for. The link opens a chat with a greeting filled in.
+const WHATSAPP = `https://wa.me/237680337268?text=${encodeURIComponent("Hi Joseph, I found you through your portfolio.")}`;
 const SOCIALS = [
+  { name: "WhatsApp", href: WHATSAPP },
   { name: "Instagram", href: "https://www.instagram.com/filthy_wayne/" },
   { name: "TikTok", href: "https://www.tiktok.com/@datboipayne" },
   { name: "X", href: "https://x.com/joe_narcs" },
-  ...(LINKEDIN_URL ? [{ name: "LinkedIn", href: LINKEDIN_URL }] : []),
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/njuma-joseph-540505331/" },
 ];
+
+type FormState = { status: "idle" | "sending" | "sent" } | { status: "error"; message: string };
 
 export default function Contact() {
   const { ref: rootRef, cls } = useReveal<HTMLElement>({ replay: true });
@@ -22,7 +25,7 @@ export default function Contact() {
   const wmtRef = useRef<HTMLSpanElement>(null);
   const [copied, setCopied] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState<FormState>({ status: "idle" });
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Size the wordmark so "JOSEPH STUDIO™" spans the full width at any screen size, whatever font has loaded.
@@ -57,16 +60,29 @@ export default function Contact() {
     else done();
   };
 
-  // No form service is wired yet (Resend or Formspree later). Until then the form opens the
-  // visitor's email app with the message filled in, so nothing typed here gets lost.
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+  // Sends through /api/contact (Resend) to Joseph's inbox without leaving the page; the visitor only sees a confirmation.
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const need = f.get("need");
-    const subject = `New enquiry${need ? ` · ${need}` : ""} from ${f.get("name")}`;
-    const body = `${f.get("message")}\n\n${f.get("name")} · ${f.get("email")}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (form.status === "sending") return;
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    setForm({ status: "sending" });
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(f),
+      });
+      if (r.ok) return setForm({ status: "sent" });
+      const { error } = (await r.json().catch(() => ({}))) as { error?: string };
+      // Validation and rate-limit messages are written for the visitor; anything else is a sending problem.
+      const own = r.status === 400 || r.status === 429;
+      setForm({
+        status: "error",
+        message: own && error ? error : `Something went wrong sending that. Please try again, or email ${EMAIL}.`,
+      });
+    } catch {
+      setForm({ status: "error", message: `Couldn’t reach the server. Check your connection, or email ${EMAIL}.` });
+    }
   };
 
   return (
@@ -115,23 +131,21 @@ export default function Contact() {
           </div>
           <div className={`fm ${formOpen ? "open" : ""}`} id="contact-form">
             <div className="fi">
-              {sent ? (
-                <div className="ok">
-                  <p className="t">Your email app should now be open.</p>
-                  <p className="s">
-                    Hit send there and I’ll get back to you soon. Nothing opened? Write to {EMAIL}.
-                  </p>
+              {form.status === "sent" ? (
+                <div className="ok" role="status">
+                  <p className="t">Thanks, message received.</p>
+                  <p className="s">I’ll get back to you soon.</p>
                 </div>
               ) : (
                 <form className="ct-form" onSubmit={submit}>
                   <div className="frow">
                     <label className="fld">
                       <span>Name</span>
-                      <input type="text" name="name" autoComplete="name" required />
+                      <input type="text" name="name" autoComplete="name" required maxLength={100} />
                     </label>
                     <label className="fld">
                       <span>Email</span>
-                      <input type="email" name="email" autoComplete="email" required />
+                      <input type="email" name="email" autoComplete="email" required maxLength={200} />
                     </label>
                   </div>
                   <fieldset>
@@ -147,12 +161,22 @@ export default function Contact() {
                   </fieldset>
                   <label className="fld">
                     <span>Message</span>
-                    <textarea name="message" rows={3} required />
+                    <textarea name="message" rows={3} required minLength={10} maxLength={5000} />
                   </label>
-                  <div>
-                    <button className="btn solid" type="submit">
-                      Send message ↗
+                  {/* Left empty by people (it's hidden); bots fill it in, and the server drops those messages. */}
+                  <label className="hp" aria-hidden="true">
+                    Company
+                    <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+                  </label>
+                  <div className="ct-send">
+                    <button className="btn solid" type="submit" disabled={form.status === "sending"}>
+                      {form.status === "sending" ? "Sending…" : "Send message ↗"}
                     </button>
+                    {form.status === "error" && (
+                      <p className="ct-err" role="alert">
+                        {form.message}
+                      </p>
+                    )}
                   </div>
                 </form>
               )}
